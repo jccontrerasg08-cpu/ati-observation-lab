@@ -5,6 +5,8 @@
 ![Edge: Cloudflare Workers](https://img.shields.io/badge/edge-Cloudflare%20Workers-orange)
 ![Origin: FastAPI on Railway](https://img.shields.io/badge/origin-FastAPI%20on%20Railway-purple)
 
+> **Deployment: offline since 2026-12-22.** The Railway origin was removed to save costs, so the Worker no longer has an origin to forward to. The live evidence below was recorded in November 2026; follow the Railway deployment checklist to run the laboratory again.
+
 ## At a glance
 
 | | |
@@ -12,7 +14,7 @@
 | **What** | A deliberately small website, visited only under controlled, labelled conditions, that produces privacy-safe ground truth for [Agent Traffic Intelligence](https://github.com/jccontrerasg08-cpu/agent-traffic-intelligence). |
 | **How** | A Cloudflare Worker gates a closed route catalogue, issues HMAC-signed campaign-bound sessions and forwards only opaque pseudonyms; the FastAPI origin refuses anything the Worker did not vouch for and logs pseudonymized JSONL. |
 | **Tooling** | `ati-lab-session` runs one labelled session, `ati-lab-corpus` turns sessions and an origin export into a corpus (refusing class-confounded ones), `ati-lab-perimeter` checks production after each deploy. |
-| **Evidence** | 22/22 live perimeter checks; 110 Python and 23 Worker tests; one route catalogue held equal across Worker, origin, executor and ATI by tests. |
+| **Evidence** | 22/22 live perimeter checks (November 2026, before the deployment was retired); 110 Python and 23 Worker tests; one route catalogue held equal across Worker, origin, executor and ATI by tests. |
 | **Read next** | [Decision records](docs/README.md#decisions) · [Documentation map](docs/README.md) · [Case study](https://github.com/jccontrerasg08-cpu/agent-traffic-intelligence/blob/main/docs/case-study.md) |
 
 ## What this repository is
